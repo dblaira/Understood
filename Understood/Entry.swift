@@ -95,7 +95,7 @@ struct Entry: Codable, Identifiable, Hashable {
         if let images = images, !images.isEmpty {
             return images.sorted { $0.order < $1.order }
         }
-        if let url = Self.validImageURLString(imageUrl ?? photoUrl) {
+        if let url = Self.validImageURLString(imageUrl) ?? Self.validImageURLString(photoUrl) {
             return [EntryImage(url: url, isPoster: true, order: 0)]
         }
         return []

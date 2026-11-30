@@ -8,6 +8,12 @@ DESTINATION="${IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 17}"
 
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
+photo_check="$(mktemp)"
+trap 'unlink "$photo_check"' EXIT
+xcrun swiftc "$ROOT_DIR/Understood/Entry.swift" "$ROOT_DIR/scripts/EntryPhotoFallbackCheck.swift" \
+  -o "$photo_check"
+"$photo_check"
+
 echo "Agent iOS check: Understood"
 echo "Project: $PROJECT"
 echo "Scheme: $SCHEME"
